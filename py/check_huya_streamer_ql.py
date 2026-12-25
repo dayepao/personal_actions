@@ -38,7 +38,7 @@ def init_from_env():
 
     for index, streamer in enumerate(streamers):
         if not streamer.get("name") or not streamer.get("id"):
-            error_message = f"第{index+1}个虎牙主播配置错误: 缺少 name 或 id"
+            error_message = f"第{index + 1}个虎牙主播配置错误: 缺少 name 或 id"
             messages.append(error_message)
             raise ValueError(error_message)
         streamer = base_streamer | streamer
@@ -51,7 +51,7 @@ def init_from_env():
             streamer["update_time"] = formatted_current_time
         if (current_time.date() - last_update_time.date()).days >= 1:
             streamer["counter"] = 0
-        if (not streamer.get("status")) or ((current_time-last_update_time).total_seconds() >= 1800):
+        if (not streamer.get("status")) or ((current_time - last_update_time).total_seconds() >= 1800):
             messages.append(f"{streamer['name']} 缺少状态或距离上次更新时间超过30分钟，将更新状态")
             streamer["status"] = get_status(streamer["id"])
             streamer["update_time"] = formatted_current_time
@@ -89,7 +89,9 @@ def check(streamers: list[dict]):
         streamer["status"] = status
         streamer["update_time"] = formatted_current_time
     # 更新环境变量
-    qinglong(os.getenv("QL_PANEL_URL"), os.getenv("QL_CLIENT_ID"), os.getenv("QL_CLIENT_SECRET")).update_env("HUYA_STREAMERS", json.dumps(streamers, ensure_ascii=False))
+    qinglong(os.getenv("QL_URL"), os.getenv("QL_CLIENT_ID"), os.getenv("QL_CLIENT_SECRET")).update_env(
+        "HUYA_STREAMERS", json.dumps(streamers, ensure_ascii=False)
+    )
 
     send_message(formatted_current_time, json.dumps(streamers, indent=4, ensure_ascii=False), "console")
 
@@ -97,7 +99,10 @@ def check(streamers: list[dict]):
 
 
 if __name__ == "__main__":
-    headers = {"user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/115.0.0.0 Safari/537.36 Edg/115.0.1901.203", "X-Forwarded-For": "121.238.47.136"}
+    headers = {
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/115.0.0.0 Safari/537.36 Edg/115.0.1901.203",
+        "X-Forwarded-For": "121.238.47.136",
+    }
     print("正在初始化...")
     messages = []
     HUYA_STREAMERS, messages_tmp = init_from_env()

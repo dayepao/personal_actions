@@ -41,7 +41,7 @@ class qinglong:
                 env_ids.append(None)
         return env_ids
 
-    def add_envs(self, names: list, values: list, remarks: list = []):
+    def add_envs(self, names: list, values: list, remarks: str | list[str] | None = None):
         # 对输入进行处理，确保它们都是列表
         names, values = map(lambda x: [x] if not isinstance(x, list) else x, [names, values])
 
@@ -113,7 +113,7 @@ class qinglong:
 
 
 if __name__ == "__main__":
-    qinglong_url = os.getenv("QL_PANEL_URL")
+    qinglong_url = os.getenv("QL_URL")
     qinglong_client_id = os.getenv("QL_CLIENT_ID")
     qinglong_client_secret = os.getenv("QL_CLIENT_SECRET")
     ql = qinglong(qinglong_url, qinglong_client_id, qinglong_client_secret)
